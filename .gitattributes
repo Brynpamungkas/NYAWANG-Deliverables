@@ -1,0 +1,6 @@
+*.py text eol=lf
+*.md text eol=lf
+*.ipynb text eol=lf
+*.woff2 binary
+# Preserve the upstream license verbatim, including its original whitespace.
+web/assets/fonts/OFL-Inter.txt whitespace=-blank-at-eol

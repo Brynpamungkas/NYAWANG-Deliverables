@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<title>NYAWANG — Pengantar Demo</title>
+<style>
+@font-face{font-family:Inter;src:url("../../web/assets/fonts/Inter-Latin.woff2") format("woff2");font-weight:100 900;font-display:block}
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden}
+body{font-family:Inter,Arial,sans-serif;color:#163d33;background:#f5f6ef;-webkit-font-smoothing:antialiased}
+:root{--green:#087f70;--ink:#163d33;--muted:#53665e;--cream:#f5f6ef;--amber:#b97a32}
+.backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 88% 24%,#cfe5d7 0,transparent 43%),radial-gradient(ellipse at 9% 95%,#eadbc0 0,transparent 43%),#f5f6ef}
+.grid{position:absolute;inset:0;opacity:.23;background-image:linear-gradient(#749c8118 1px,transparent 1px),linear-gradient(90deg,#749c8118 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(90deg,transparent,#000)}
+.halo{position:absolute;width:850px;height:850px;border:1px solid #729b8123;border-radius:50%;right:-170px;top:-70px;box-shadow:0 0 0 90px #729b8109,0 0 0 180px #729b8107}
+.top{position:absolute;z-index:50;top:56px;left:84px;right:84px;display:flex;align-items:center;justify-content:space-between;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:720;letter-spacing:.02em}
+.mark{width:38px;height:38px;display:block;stroke:currentColor;fill:none;stroke-width:1.5}
+.toplabel{font-size:15px;font-weight:550;letter-spacing:.16em}
+.bottom{position:absolute;z-index:50;left:84px;right:84px;bottom:42px;display:flex;justify-content:space-between;color:#53665e;font-size:15px;letter-spacing:.015em}
+.dark-ui .top,.dark-ui .bottom{color:#e3ede4}
+.progress{position:absolute;z-index:80;bottom:0;left:0;height:4px;width:0;background:#087f70}
+.scene{position:absolute;inset:0;opacity:0;pointer-events:none}
+.scene.dark{background:radial-gradient(ellipse at 50% 40%,#205b49 0,transparent 60%),#103b30;color:#f5f6ef}
+.scene.dark:before{content:"";position:absolute;inset:70px;border:1px solid #d0ecda12;border-radius:26px}
+.eyebrow{color:#087f70;font-size:19px;letter-spacing:.17em;font-weight:650;margin-bottom:28px;text-transform:uppercase}
+.dark .eyebrow{color:#b8dac6}
+h1,h2,h3,p{margin:0}
+h1{font-size:108px;line-height:1.075;font-weight:650;letter-spacing:-5.5px}
+h2{font-size:82px;line-height:1.1;font-weight:620;letter-spacing:-3.8px}
+h3{font-size:30px;line-height:1.2;font-weight:650;letter-spacing:-.8px}
+em{font-style:normal;color:#087f70}
+.dark em{color:#a8d4b8}
+.copy{font-size:27px;line-height:1.65;color:#53665e;margin-top:30px;max-width:720px}
+.dark .copy{color:#c1d7c9}
+.motion{will-change:transform,opacity}
+.pill{display:inline-flex;align-items:center;gap:12px;border:1px solid #a6c5b4;border-radius:99px;padding:13px 22px;font-size:20px;background:#ffffff88;color:#224f40;font-weight:520}
+.pill svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+.pills{display:flex;gap:16px;margin-top:42px}
+.s1text{position:absolute;left:112px;top:265px;width:920px}
+.s1art{position:absolute;right:110px;top:200px;width:720px;height:700px}
+.aerial{position:absolute;width:330px;height:440px;border:9px solid #fff;border-radius:18px;box-shadow:0 26px 60px #193e3328;overflow:hidden;background:#fff}
+.aerial img{width:100%;height:100%;object-fit:cover}
+.aerial span{position:absolute;left:16px;bottom:16px;background:#f5f6eff2;border-radius:5px;padding:9px 13px;font-size:15px;font-weight:600}
+.aerial.one{left:0;top:125px;transform:rotate(-9deg)}
+.aerial.two{left:210px;top:20px;transform:rotate(4deg)}
+.aerial.three{left:385px;top:205px;transform:rotate(13deg)}
+.mini-label{position:absolute;font-size:17px;color:#53665e;letter-spacing:.06em;left:65px;bottom:0}
+.center{position:absolute;inset:180px 100px 140px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.brand-large{display:flex;align-items:center;gap:40px;font-size:158px;line-height:1.1;font-weight:740;letter-spacing:-8px;margin:34px 0}
+.brand-large .mark{width:142px;height:142px;stroke-width:1.2;color:#b4dbbf}
+.s2line{height:1px;background:#9fc9ae65;width:520px;margin:30px 0}
+.s2sub{font-size:34px;font-weight:450;letter-spacing:-.7px;color:#c8dfd0}
+.s2tag{font-size:28px;color:#f5f6ef;line-height:1.7;max-width:1000px}
+.split-text{position:absolute;left:112px;top:245px;width:790px}
+.split-text .copy{max-width:640px;font-size:25px}
+.imageboard{position:absolute;left:1030px;top:175px;width:700px;height:740px;background:#fff;border:1px solid #d2ded3;border-radius:22px;box-shadow:0 25px 80px #143b3020;overflow:hidden}
+.boardbar{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 25px;color:#355a4a;font-size:16px;border-bottom:1px solid #d6e3d8}
+.boardbar strong{font-weight:600}.boardbar span{font-size:14px;color:#5b7062}
+.comparison{position:relative;width:100%;height:620px;overflow:hidden}
+.comparison>img,.overlayclip img{width:700px;height:620px;object-fit:contain;background:#e6eee6;display:block;position:absolute;top:0;left:0}
+.overlayclip{position:absolute;top:0;left:0;height:620px;overflow:hidden}
+.scanline{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 20px #fff9}
+.handle{position:absolute;top:48%;left:-21px;width:44px;height:44px;background:#fff;border-radius:50%;color:#087f70;display:flex;justify-content:center;align-items:center;box-shadow:0 5px 20px #0003;font-size:25px}
+.boardfoot{height:58px;display:flex;justify-content:space-between;align-items:center;padding:0 25px;color:#52665a;font-size:14px}
+.classlist{display:grid;grid-template-columns:repeat(2,max-content);gap:17px 35px;margin-top:40px;font-size:20px;color:#345345}
+.classlist span{display:flex;align-items:center;gap:13px}.classlist i{width:13px;height:13px;border:1px solid #0001;border-radius:3px}
+.featureline{display:flex;align-items:center;gap:15px;font-size:20px;margin-top:30px;color:#087f70}
+.featureline .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.window{position:absolute;background:#fff;border:1px solid #c6d8cb;border-radius:17px;box-shadow:0 30px 80px #183e3320;overflow:hidden}
+.windowbar{height:46px;background:#eef3ec;display:flex;align-items:center;padding:0 18px;gap:7px;border-bottom:1px solid #d2ded1;font-size:12px;color:#5c7365}
+.windowbar i{width:7px;height:7px;border-radius:50%;background:#b2c6b7}
+.windowbar span{margin:auto;font-size:12px;letter-spacing:.025em}
+.window img{display:block;width:100%}
+.review-window{width:1010px;left:850px;top:265px;transform:perspective(2400px) rotateY(-7deg) rotateZ(1deg);transform-origin:center}
+.review-text{position:absolute;left:112px;top:236px;width:740px}
+.review-text h2{font-size:75px;max-width:760px}
+.review-text .copy{font-size:24px;max-width:650px}
+.entropy-inset{position:absolute;left:730px;top:655px;width:270px;padding:10px;background:#fff;border-radius:17px;box-shadow:0 18px 40px #1a42332b;border:1px solid #d5e1d5;transform:rotate(-6deg)}
+.entropy-inset img{width:100%;height:225px;object-fit:contain;display:block;background:#eaf0e7;border-radius:9px}
+.entropy-inset p{font-size:14px;color:#5a6b5e;margin:12px 6px 5px;font-weight:550}
+.human-note{display:flex;gap:15px;align-items:center;max-width:615px;border-left:3px solid #087f70;padding:13px 22px;margin-top:34px;font-size:21px;color:#1f5947;background:#e9f1e5}
+.plan-text{position:absolute;left:112px;top:205px;width:720px}
+.plan-text h2{font-size:78px}
+.paths{margin-top:32px;display:flex;flex-direction:column;gap:16px;width:650px}
+.path{background:#ffffffb8;border:1px solid #c4d7c9;border-radius:12px;padding:20px 24px;display:flex;gap:19px;align-items:center}
+.path-icon{height:48px;width:48px;display:flex;justify-content:center;align-items:center;border-radius:10px;background:#e2eedf;color:#087f70;flex:none}
+.path-icon svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.6}
+.path h3{font-size:24px;letter-spacing:-.5px}.path p{font-size:18px;line-height:1.6;color:#53665e;margin-top:7px}
+.path-qa .path-icon{background:#f4e9d4;color:#9a672c}
+.path-note{font-size:19px;color:#53665e;margin-top:24px}
+.plan-window{width:1000px;left:865px;top:275px;transform:perspective(2400px) rotateY(-6deg) rotateZ(1deg)}
+.quota-float{position:absolute;right:154px;top:790px;background:#143e30;color:#f5f6ef;border-radius:14px;padding:22px 30px;box-shadow:0 15px 35px #163d3330;font-size:18px;display:flex;gap:25px;align-items:center}
+.quota-float strong{font-size:48px;letter-spacing:-2px;font-weight:550}
+.quota-float small{display:block;font-size:13px;color:#bcdbc7;margin-top:6px}
+.s6title{position:absolute;left:112px;right:112px;top:175px;text-align:center}
+.s6title h2{font-size:81px}
+.deliverables{position:absolute;left:160px;right:160px;top:470px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.delivery{background:#ffffffb3;border:1px solid #ceddce;border-radius:20px;padding:38px;height:305px;box-shadow:0 20px 40px #26493608}
+.delivery svg{width:46px;height:46px;stroke:#087f70;fill:none;stroke-width:1.5;margin-bottom:30px}
+.delivery h3{font-size:29px;margin-bottom:18px}
+.delivery p{font-size:20px;color:#53665e;line-height:1.7}
+.s6caveat{position:absolute;top:833px;left:220px;right:220px;text-align:center;font-size:19px;color:#53665e}
+.s7 .center{inset:130px 100px 130px}
+.s7 .brand-large{font-size:133px;margin:20px 0 28px;gap:30px}
+.s7 .brand-large .mark{height:113px;width:113px}
+.closing-line{font-size:52px;letter-spacing:-1.7px;font-weight:500;line-height:1.3;color:#d9ecdd}
+.demo-cta{margin-top:42px;display:flex;flex-direction:column;align-items:center;gap:16px;font-size:26px;color:#f5f6ef}
+.demo-arrow{height:46px;width:46px;border:1px solid #b8d8c17a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
+.team{margin-top:38px;color:#c2d9c9;font-size:18px;line-height:1.9}
+.team strong{color:#e8f2e8;font-size:20px;font-weight:550}
+.closing-caveat{position:absolute;bottom:110px;left:140px;right:140px;text-align:center;font-size:17px;color:#b8d1c0}
+.corner{position:absolute;width:70px;height:70px;border-color:#c8e0ce4d;border-style:solid}
+.corner.tl{left:200px;top:200px;border-width:1px 0 0 1px}.corner.br{right:200px;bottom:200px;border-width:0 1px 1px 0}
+</style>
+<div class="backdrop"></div><div class="grid"></div><div class="halo"></div>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5M15 3h5a1 1 0 0 1 1 1v5M21 15v5a1 1 0 0 1-1 1h-5M9 21H4a1 1 0 0 1-1-1v-5"/><path d="m7 14 5-7 5 7-5 3-5-3Z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M20 6H5a2 2 0 0 1 0-4h12v4M3 4v14a2 2 0 0 0 2 2h15V6M20 10h-6v6h6"/><circle cx="16.5" cy="13" r=".5"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 5 10 5 10-5M2 18l10 5 10-5"/></symbol>
+<symbol id="quality" viewBox="0 0 24 24"><path d="m12 2 9 4v7c0 5-9 9-9 9S3 18 3 13V6l9-4Z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M2 5l1 1 3-3M2 12l1 1 3-3M2 19l1 1 3-3"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></symbol>
+</defs></svg>
+<div class="top"><div class="brand"><svg class="mark"><use href="#mark"/></svg>NYAWANG</div><div class="toplabel">GEOAI / PRA-SURVEI PERKOTAAN</div></div>
+
+<section class="scene s1" data-start="0" data-end="5">
+ <div class="s1text">
+  <div class="eyebrow motion" data-at=".15">Sebelum mobilisasi lapangan</div>
+  <h1 class="motion" data-at=".35">Banyak wilayah.<br><em>Kapasitas terbatas.</em></h1>
+  <p class="copy motion" data-at=".7">Waktu, tenaga, dan biaya<br>perlu dialokasikan dengan terarah.</p>
+  <div class="pills motion" data-at="1.1"><span class="pill"><svg><use href="#clock"/></svg>Waktu</span><span class="pill"><svg><use href="#people"/></svg>Tenaga</span><span class="pill"><svg><use href="#wallet"/></svg>Biaya</span></div>
+ </div>
+ <div class="s1art"><div class="motion" data-at=".45"><div class="aerial one"><img src="assets/rgb_1.jpg"><span>Aachen</span></div></div><div class="motion" data-at=".65"><div class="aerial two"><img src="assets/rgb_0.jpg"><span>Las Vegas</span></div></div><div class="motion" data-at=".9"><div class="aerial three"><img src="assets/rgb_2.jpg"><span>Shanghai</span></div></div><p class="mini-label motion" data-at="1.4">CONTOH CITRA ASLI / OPENEARTHMAP</p></div>
+</section>
+
+<section class="scene dark s2" data-start="5" data-end="9.5">
+ <div class="corner tl"></div><div class="corner br"></div>
+ <div class="center"><div class="eyebrow motion" data-at=".15">Perkenalkan</div>
+ <div class="brand-large motion" data-at=".35"><svg class="mark"><use href="#mark"/></svg>NYAWANG</div>
+ <p class="s2sub motion" data-at=".65">GeoAI untuk pra-survei perkotaan.</p>
+ <div class="s2line motion" data-at=".85"></div>
+ <p class="s2tag motion" data-at="1.05">Mengamati lebih dulu.<br>Memeriksa lebih terarah.</p></div>
+</section>
+
+<section class="scene s3" data-start="9.5" data-end="16">
+ <div class="split-text"><div class="eyebrow motion" data-at=".12">01 / Pahami wilayah</div>
+ <h2 class="motion" data-at=".3">Dari citra,<br>menjadi <em>informasi.</em></h2>
+ <p class="copy motion" data-at=".65">Model E7 memetakan delapan kelas<br>tutupan lahan dari citra resolusi asli.</p>
+ <div class="classlist motion" data-at="1">
+ <span><i style="background:#b4966e"></i>Lahan terbuka</span><span><i style="background:#9fc467"></i>Rumput</span>
+ <span><i style="background:#bfb8ae"></i>Perkerasan</span><span><i style="background:#6e6e6e"></i>Jalan</span>
+ <span><i style="background:#257a46"></i>Pohon</span><span><i style="background:#3592cc"></i>Air</span>
+ <span><i style="background:#e2bc4e"></i>Pertanian</span><span><i style="background:#d1524b"></i>Bangunan</span></div>
+ <div class="featureline motion" data-at="1.35"><span class="dot"></span>DINOv3 · checkpoint E7 asli</div></div>
+ <div class="imageboard motion" data-at=".45"><div class="boardbar"><strong>Las Vegas / vegas_25</strong><span>RGB → overlay segmentasi</span></div>
+ <div class="comparison"><img src="assets/rgb_0.jpg"><div class="overlayclip" id="wipe"><img src="assets/overlay.png"></div><div class="scanline" id="scan"><div class="handle">↔</div></div></div>
+ <div class="boardfoot"><span>OpenEarthMap · contoh penelitian</span><span>650 × 650 piksel asli</span></div></div>
+</section>
+
+<section class="scene s4" data-start="16" data-end="22">
+ <div class="review-text"><div class="eyebrow motion" data-at=".12">02 / Telaah hasil</div>
+ <h2 class="motion" data-at=".3">Lihat hasilnya.<br>Kenali <em>ketidakpastiannya.</em></h2>
+ <p class="copy motion" data-at=".65">Bandingkan citra dan keluaran model.<br>Catat bagian yang perlu diperiksa.</p>
+ <div class="human-note motion" data-at="1.1">Informasi awal dari model.<br>Keputusan tetap pada petugas.</div></div>
+ <div class="motion" data-at=".5"><div class="window review-window"><div class="windowbar"><i></i><i></i><i></i><span>NYAWANG / Telaah citra · tampilan web aktual</span></div><img src="assets/web_review.png"></div></div>
+ <div class="motion" data-at="1.25"><div class="entropy-inset"><img src="assets/entropy.png"><p>Entropy prediktif / E7 asli</p></div></div>
+</section>
+
+<section class="scene s5" data-start="22" data-end="30">
+ <div class="plan-text"><div class="eyebrow motion" data-at=".12">03 / Alokasikan pemeriksaan</div>
+ <h2 class="motion" data-at=".3">Dua jalur.<br><em>Kapasitas terukur.</em></h2>
+ <div class="paths">
+ <div class="path motion" data-at=".75"><div class="path-icon"><svg><use href="#layers"/></svg></div><div><h3>Indikator area terbangun</h3><p>Bangunan + jalan + perkerasan.<br>Untuk pemeriksaan lingkungan terbangun.</p></div></div>
+ <div class="path path-qa motion" data-at="1.25"><div class="path-icon"><svg><use href="#quality"/></svg></div><div><h3>Kendali mutu prediksi</h3><p>Entropy tertinggi lebih dulu.<br>Untuk menelaah hasil yang tidak pasti.</p></div></div></div>
+ <p class="path-note motion" data-at="1.6">Tujuan berbeda. Skor tidak dicampur.</p></div>
+ <div class="motion" data-at=".6"><div class="window plan-window"><div class="windowbar"><i></i><i></i><i></i><span>NYAWANG / Rencana · tampilan web aktual</span></div><img src="assets/web_plan.png"></div></div>
+ <div class="motion" data-at="1.8"><div class="quota-float"><strong>1 / 3</strong><div>masuk kuota pada contoh demo<small>Top-K sesuai kapasitas, bukan kebutuhan survei absolut</small></div></div></div>
+</section>
+
+<section class="scene s6" data-start="30" data-end="36">
+ <div class="s6title"><div class="eyebrow motion" data-at=".1">Dari telaah ke tahap berikutnya</div><h2 class="motion" data-at=".3">Susun pemeriksaan.<br><em>Bawa hasilnya.</em></h2></div>
+ <div class="deliverables">
+ <div class="delivery motion" data-at=".7"><svg><use href="#list"/></svg><h3>Daftar + catatan</h3><p>Alasan urutan dan telaah petugas<br>tetap dapat ditelusuri.</p></div>
+ <div class="delivery motion" data-at="1"><svg><use href="#download"/></svg><h3>Hasil siap dibawa</h3><p>CSV, PNG, dan lembar<br>pra-survei siap cetak.</p></div>
+ <div class="delivery motion" data-at="1.3"><svg><use href="#wallet"/></svg><h3>Simulasi sumber daya</h3><p>Bandingkan skenario biaya<br>dan jam-orang pemeriksaan.</p></div></div>
+ <p class="s6caveat motion" data-at="1.65">Simulasi bersyarat, bukan bukti penghematan lapangan yang telah teruji.</p>
+</section>
+
+<section class="scene dark s7" data-start="36" data-end="42">
+ <div class="corner tl"></div><div class="corner br"></div>
+ <div class="center"><div class="eyebrow motion" data-at=".1">Dari citra, ke rencana pemeriksaan</div>
+ <div class="brand-large motion" data-at=".3"><svg class="mark"><use href="#mark"/></svg>NYAWANG</div>
+ <p class="closing-line motion" data-at=".65">Mengamati lebih dulu.<br>Memeriksa lebih terarah.</p>
+ <div class="demo-cta motion" data-at="1.1">Sekarang, lihat cara kerjanya.<span class="demo-arrow">↓</span></div>
+ <div class="team motion" data-at="1.45"><strong>BAA — Institut Teknologi Bandung</strong><br>Bryan Pamungkas Prahara · Aufa Tatsbita Zahra · Aziza Dharma Putri</div></div>
+ <p class="closing-caveat motion" data-at="1.8">Pendukung pra-survei, bukan pengganti verifikasi lapangan.</p>
+</section>
+<div class="bottom"><span id="source">NYAWANG / BAA — ITB</span><span id="chapter">01 / 07</span></div>
+<div class="progress"></div>
+<script>
+const clamp=v=>Math.max(0,Math.min(1,v));
+const ease=v=>1-Math.pow(1-clamp(v),3);
+const scenes=[...document.querySelectorAll(".scene")];
+const motions=scenes.map(s=>[...s.querySelectorAll(".motion")] .map(e=>({el:e,at:Number(e.dataset.at||0)})));
+window.seek=(t)=>{
+ let current=0;
+ scenes.forEach((scene,i)=>{
+  const start=Number(scene.dataset.start),end=Number(scene.dataset.end),local=t-start;
+  const incoming=ease(local/.4),outgoing=(i===scenes.length-1)?1:1-ease((t-end)/.4);
+  scene.style.opacity=(t<start||t>=end+.4)?0:incoming*outgoing;
+  scene.style.visibility=(t>=start&&t<end+.4)?"visible":"hidden";
+  if(t>=start)current=i;
+  motions[i].forEach(({el,at})=>{
+   const v=ease((local-at)/.75);
+   el.style.opacity=v;
+   el.style.transform=`translate3d(0,${(1-v)*42}px,0)`;
+  });
+ });
+ document.body.classList.toggle("dark-ui",current===1||current===6);
+ document.querySelector(".halo").style.transform=`translate(${Math.sin(t*.18)*28}px,${Math.cos(t*.13)*28}px)`;
+ document.querySelector(".s1art").style.transform=`translateY(${Math.sin(t*.7)*9}px)`;
+ const wipe=clamp((t-10.8)/2.5)*.97;
+ document.getElementById("wipe").style.width=`${700*wipe}px`;
+ document.getElementById("scan").style.left=`${700*wipe}px`;
+ document.querySelector(".progress").style.width=`${clamp(t/42)*100}%`;
+ document.getElementById("chapter").textContent=`0${current+1} / 07`;
+ document.getElementById("source").textContent=([0,2,3,4].includes(current))?
+  "Citra: OpenEarthMap · hasil E7 asli · contoh penelitian":"NYAWANG / BAA — Institut Teknologi Bandung";
+};
+window.seek(0);
+window.ready=Promise.all([...document.images].map(i=>i.decode())).then(()=>document.fonts.ready);
+</script>
+</html>

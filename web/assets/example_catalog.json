@@ -1,0 +1,54 @@
+[
+  {
+    "id": "vegas/vegas_25",
+    "title": "Las Vegas",
+    "relative_path": "OpenEarthMap_wo_xBD/vegas/images/vegas_25.tif",
+    "sha256": "96f4e8463a2c3aa1520cb0a98af94bf7c5cd030fe1d9bbf27122f2c828656689",
+    "width": 650,
+    "height": 650,
+    "region": "vegas",
+    "image_id": "vegas_25",
+    "source_dataset": "brynpamungkas/openearthmap",
+    "source_name": "OpenEarthMap",
+    "license_status": "Periksa lisensi sumber regional sebelum redistribusi; contoh hanya untuk penggunaan lokal."
+  },
+  {
+    "id": "aachen/aachen_1",
+    "title": "Aachen · lahan pertanian",
+    "relative_path": "OpenEarthMap_wo_xBD/aachen/images/aachen_1.tif",
+    "sha256": "051dca0c05ad8b57c0d0e82477ec19273920bb794bca7682eead0ef3ef408536",
+    "width": 1000,
+    "height": 1000,
+    "region": "aachen",
+    "image_id": "aachen_1",
+    "source_dataset": "brynpamungkas/openearthmap",
+    "source_name": "OpenEarthMap",
+    "license_status": "Periksa lisensi sumber regional sebelum redistribusi; contoh hanya untuk penggunaan lokal."
+  },
+  {
+    "id": "shanghai/shanghai_5",
+    "title": "Shanghai",
+    "relative_path": "OpenEarthMap_wo_xBD/shanghai/images/shanghai_5.tif",
+    "sha256": "f3bd6054f228f5719215459718846e03387b152fedc3045c7b063e3f33673526",
+    "width": 650,
+    "height": 650,
+    "region": "shanghai",
+    "image_id": "shanghai_5",
+    "source_dataset": "brynpamungkas/openearthmap",
+    "source_name": "OpenEarthMap",
+    "license_status": "Periksa lisensi sumber regional sebelum redistribusi; contoh hanya untuk penggunaan lokal."
+  },
+  {
+    "id": "aachen/aachen_10",
+    "title": "Aachen · vegetasi",
+    "relative_path": "OpenEarthMap_wo_xBD/aachen/images/aachen_10.tif",
+    "sha256": "b73966a139e5a6267970f0623f1a795af90efa774816f06bf7fef50b82073109",
+    "width": 1000,
+    "height": 1000,
+    "region": "aachen",
+    "image_id": "aachen_10",
+    "source_dataset": "brynpamungkas/openearthmap",
+    "source_name": "OpenEarthMap",
+    "license_status": "Periksa lisensi sumber regional sebelum redistribusi; contoh hanya untuk penggunaan lokal."
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "verified_at": "2026-11-28T08:30:44.158355+00:00",
+  "pytest_passed": 49,
+  "pytest_skipped": 0,
+  "browser_checks_passed": 26,
+  "browser_exceptions": 0,
+  "checkpoint_sha256": "292e974b792cfd21ff815593bcfe69e5ed6ed74e4dcf46a298fb6310a08bf36b",
+  "inference_device_tested": "cpu",
+  "cuda_tested": false,
+  "training_performed": false,
+  "public_deployment_performed": false,
+  "docker_image_built_or_run": false,
+  "ui_revision": 4,
+  "workflow": [
+    "preparation",
+    "image_review",
+    "inspection_plan",
+    "paper_and_guide"
+  ],
+  "human_review_notes_separate_from_algorithm": true,
+  "printable_worksheet_export": true,
+  "scope": "Original owner-authorized local environment; not a fresh public-clone CI run."
+}

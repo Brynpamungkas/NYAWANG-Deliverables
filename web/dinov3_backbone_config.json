@@ -1,0 +1,32 @@
+{
+  "model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
+  "source": "Successful Kaggle evaluation Save Version 16; tables/dinov3_backbone_config.json",
+  "configuration": {
+    "patch_size": 16,
+    "hidden_size": 384,
+    "intermediate_size": 1536,
+    "num_hidden_layers": 12,
+    "num_attention_heads": 6,
+    "num_register_tokens": 4,
+    "use_gated_mlp": false,
+    "hidden_act": "gelu",
+    "attention_dropout": 0.0,
+    "initializer_range": 0.02,
+    "layer_norm_eps": 0.00001,
+    "rope_theta": 100.0,
+    "image_size": 224,
+    "num_channels": 3,
+    "query_bias": true,
+    "key_bias": false,
+    "value_bias": true,
+    "proj_bias": true,
+    "mlp_bias": true,
+    "layerscale_value": 1.0,
+    "drop_path_rate": 0.0,
+    "pos_embed_shift": null,
+    "pos_embed_jitter": null,
+    "pos_embed_rescale": 2.0,
+    "apply_layernorm": true,
+    "reshape_hidden_states": true
+  }
+}
