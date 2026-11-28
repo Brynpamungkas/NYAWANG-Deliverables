@@ -7,34 +7,11 @@
 Tim **BAA · Institut Teknologi Bandung**<br>
 CAC 2026 — Machine Learning Solution Challenge
 
-[Deploy Vercel](docs/VERCEL.md) · [Menjalankan Streamlit](#menjalankan-web) · [Deliverables](#deliverables) · [Hasil penelitian](#hasil-penelitian)
+[Tentang NYAWANG](#tentang-nyawang) · [Deliverables](#deliverables) · [Hasil penelitian](#hasil-penelitian) · [Reproduksi aplikasi](#menjalankan-web)
 
 </div>
 
 ---
-
-## Deployment Vercel
-
-Target Vercel tersedia di **root repository**: frontend TypeScript/Vite + API
-FastAPI, tetap memakai **E7 asli**. Versi Streamlit dipertahankan di `web/`.
-
-**Import root `.` → preset FastAPI → Node 22 / Python 3.13.**
-Build dan dependency sudah didefinisikan oleh `vercel.json`, `package-lock.json`,
-`requirements.txt`, dan `requirements-vercel.lock`.
-
-Wajib menyiapkan **Fluid compute / Large Functions** dan secret
-`NYAWANG_CHECKPOINT_URL` untuk inference. Checkpoint tidak di-commit. Tanpa model,
-UI memberikan pesan konfigurasi dan tidak membuat prediksi pengganti.
-Hasil/catatan target Vercel berada di memori browser, bukan session state
-Streamlit di server. Batas unggahan Vercel adalah 4 MiB/berkas.
-
-**[Tutorial langkah demi langkah: login → deploy → upload model privat → uji analisis →](docs/TUTORIAL_VERCEL.md)**
-
-[Panduan teknis: konfigurasi, dependency, batas plan dan troubleshooting](docs/VERCEL.md).
-
-Repository siap dikonfigurasi dan diuji di akun tujuan; ini bukan klaim bahwa
-deployment produksi sudah dilakukan atau seluruh penggunaan akan selalu gratis.
-Hasil pemeriksaan target: [results/vercel_readiness.json](results/vercel_readiness.json).
 
 ## Tentang NYAWANG
 
@@ -58,6 +35,7 @@ kebutuhan survei absolut dari citra.
 
 | Komponen | Isi | Akses |
 |---|---|---|
+| [Aplikasi frontend/API](frontend/) | Frontend TypeScript, API FastAPI dan konfigurasi Vercel | Publik |
 | [Aplikasi web](web/) | Source Streamlit, E7 inference, skrining, ekspor, tes | Publik |
 | [Notebook riset](notebooks/NYAWANG_BAA_Final_Research_Kaggle.ipynb) | Audit data, EDA, reproduksi checkpoint dan evaluasi | Publik; tanpa output/attachment gambar |
 | [Tabel evaluasi](results/tables/) | Metrik E2/E6/E7, indikator dan diagnostik kalibrasi | Publik; data agregat |
@@ -65,11 +43,9 @@ kebutuhan survei absolut dari citra.
 | Paper final | `NYAWANG_BAA_IEEE_FINAL_SUBMISSION.pdf` | Diserahkan terpisah oleh penulis |
 | Video pengantar demo | `NYAWANG_PENGANTAR_DEMO_FINAL.mp4` · 42 detik · 1080p | Diserahkan terpisah oleh penulis |
 
-**Mengapa paper/video tidak langsung ada di repo?** Keduanya menampilkan citra
-penelitian. Hak redistribusi sumber citra regional belum seluruhnya terverifikasi,
-sehingga tidak otomatis dipublikasikan bersama source. Checkpoint dan citra mentah
-juga tidak disertakan. Repository ini tidak membuat tautan unduhan palsu atau
-menyatakan bahwa semua artefak sudah bebas didistribusikan.
+Paper dan video diserahkan terpisah karena memuat citra penelitian dengan
+ketentuan distribusi regional. Checkpoint dan citra mentah tidak disertakan
+dalam repository publik.
 
 Lihat [panduan penyerahan](docs/DELIVERABLES.md), [manifest dan checksum artefak
 terpisah](deliverables.json), serta [ketentuan aset pihak ketiga](THIRD_PARTY_NOTICES.md).
