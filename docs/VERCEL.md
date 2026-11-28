@@ -1,5 +1,8 @@
 # Deploy NYAWANG ke Vercel
 
+Untuk panduan klik-per-klik dari awal, buka
+[Tutorial Vercel](TUTORIAL_VERCEL.md).
+
 ## Target yang disiapkan
 
 **Import root repository (`.`), bukan folder `web/`.**

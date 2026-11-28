@@ -28,7 +28,9 @@ UI memberikan pesan konfigurasi dan tidak membuat prediksi pengganti.
 Hasil/catatan target Vercel berada di memori browser, bukan session state
 Streamlit di server. Batas unggahan Vercel adalah 4 MiB/berkas.
 
-**[Panduan lengkap deployment Vercel, secret, private Blob, batas plan dan troubleshooting →](docs/VERCEL.md)**
+**[Tutorial langkah demi langkah: login → deploy → upload model privat → uji analisis →](docs/TUTORIAL_VERCEL.md)**
+
+[Panduan teknis: konfigurasi, dependency, batas plan dan troubleshooting](docs/VERCEL.md).
 
 Repository siap dikonfigurasi dan diuji di akun tujuan; ini bukan klaim bahwa
 deployment produksi sudah dilakukan atau seluruh penggunaan akan selalu gratis.
