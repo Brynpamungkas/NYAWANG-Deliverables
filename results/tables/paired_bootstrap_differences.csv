@@ -1,7 +1,0 @@
-split,contrast,delta_mIoU_pp,ci_low_pp,ci_high_pp,interpretation
-validation,E7_full - E6_progressive,0.2887640855314011,-0.3653816800109879,1.167810526455379,strategy comparison
-validation,E7_full - E2_frozen,3.326389805134655,2.1751762789781304,5.19440669975599,bundled configuration comparison
-validation,E6_progressive - E2_frozen,3.037625719603254,2.0403976536525277,4.530934107448952,bundled configuration comparison
-oem_test_exploratory,E7_full - E6_progressive,0.5619481353293487,-0.1838010254084893,1.142859979275259,strategy comparison
-oem_test_exploratory,E7_full - E2_frozen,2.6735918524709357,2.053694340093097,3.279675988824586,bundled configuration comparison
-oem_test_exploratory,E6_progressive - E2_frozen,2.111643717141587,1.680381374187801,2.5772741630629445,bundled configuration comparison
