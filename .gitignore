@@ -30,3 +30,7 @@ __pycache__/
 **/.streamlit/secrets.toml
 *.log
 *.pid
+node_modules/
+public/
+.vercel/
+test-artifacts/

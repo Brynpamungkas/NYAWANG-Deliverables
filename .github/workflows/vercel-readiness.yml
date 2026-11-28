@@ -1,0 +1,46 @@
+name: Vercel readiness
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --include=dev
+      - run: npm test
+      - run: npm run build
+  python-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-vercel.lock
+      - run: python -m pip install --timeout 120 -r requirements.txt
+      - run: python -m pip install pytest==8.3.5
+      - run: python scripts/verify_public_bundle.py
+      - run: python -m pytest tests/test_vercel_api.py -q
+      - name: Verify CPU-only dependency and entrypoint
+        run: |
+          python - <<'PY'
+          import torch
+          from app import app
+          assert torch.version.cuda is None, "CUDA must not be bundled on Vercel"
+          assert any(route.path == "/api/predict" for route in app.routes)
+          print("CPU-only PyTorch and ASGI entrypoint verified.")
+          PY

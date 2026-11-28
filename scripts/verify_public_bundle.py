@@ -7,7 +7,8 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 for name in ("README.md", "deliverables.json", "web/app.py", "web/model.py",
              "web/assets/fonts/OFL-Inter.txt", "results/tables/evaluation_summary.csv",
-             "notebooks/NYAWANG_BAA_Final_Research_Kaggle.ipynb"):
+             "notebooks/NYAWANG_BAA_Final_Research_Kaggle.ipynb",
+             "app.py", "vercel.json", "package-lock.json", "requirements-vercel.lock"):
     assert (ROOT / name).is_file(), f"Missing: {name}"
 if (ROOT / ".git").exists():
     files = [ROOT / path for path in subprocess.check_output(

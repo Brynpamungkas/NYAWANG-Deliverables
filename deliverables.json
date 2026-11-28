@@ -1,6 +1,8 @@
 {
   "public_contents": [
     "web source",
+    "Vercel static frontend and stateless FastAPI E7 adapter",
+    "locked CPU dependencies and deployment instructions",
     "notebook without images or outputs",
     "aggregate evaluation tables",
     "video renderer without imagery/audio assets",

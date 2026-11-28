@@ -7,11 +7,32 @@
 Tim **BAA · Institut Teknologi Bandung**<br>
 CAC 2026 — Machine Learning Solution Challenge
 
-[Mulai menjalankan](#menjalankan-web) · [Deliverables](#deliverables) · [Hasil penelitian](#hasil-penelitian) · [Metode & batasan](docs/METHODS.md)
+[Deploy Vercel](docs/VERCEL.md) · [Menjalankan Streamlit](#menjalankan-web) · [Deliverables](#deliverables) · [Hasil penelitian](#hasil-penelitian)
 
 </div>
 
 ---
+
+## Deployment Vercel
+
+Target Vercel tersedia di **root repository**: frontend TypeScript/Vite + API
+FastAPI, tetap memakai **E7 asli**. Versi Streamlit dipertahankan di `web/`.
+
+**Import root `.` → preset FastAPI → Node 22 / Python 3.13.**
+Build dan dependency sudah didefinisikan oleh `vercel.json`, `package-lock.json`,
+`requirements.txt`, dan `requirements-vercel.lock`.
+
+Wajib menyiapkan **Fluid compute / Large Functions** dan secret
+`NYAWANG_CHECKPOINT_URL` untuk inference. Checkpoint tidak di-commit. Tanpa model,
+UI memberikan pesan konfigurasi dan tidak membuat prediksi pengganti.
+Hasil/catatan target Vercel berada di memori browser, bukan session state
+Streamlit di server. Batas unggahan Vercel adalah 4 MiB/berkas.
+
+**[Panduan lengkap deployment Vercel, secret, private Blob, batas plan dan troubleshooting →](docs/VERCEL.md)**
+
+Repository siap dikonfigurasi dan diuji di akun tujuan; ini bukan klaim bahwa
+deployment produksi sudah dilakukan atau seluruh penggunaan akan selalu gratis.
+Hasil pemeriksaan target: [results/vercel_readiness.json](results/vercel_readiness.json).
 
 ## Tentang NYAWANG
 
@@ -63,8 +84,9 @@ Empat ruang kerja menjaga alur dari pengamatan menuju rencana:
 | **Panduan** | Cara penggunaan, landasan penelitian dan batasan interpretasi |
 
 Ekspor mencakup CSV indikator/ranking/catatan, PNG mask/overlay/confidence/entropy,
-dan lembar pra-survei HTML yang dapat dicetak. Data pengguna dan hasil disimpan
-dalam memori sesi server; catatan petugas **tidak mengubah skor model**.
+dan lembar pra-survei HTML yang dapat dicetak. Target Vercel menyimpan hasil dan
+catatan di memori browser; versi Streamlit memakai sesi server.
+Catatan petugas **tidak mengubah skor model**.
 
 ### Dua tujuan yang tidak dicampur
 
@@ -168,6 +190,12 @@ python -m pytest -q
 
 ```text
 .
+├── app.py                # Entrypoint FastAPI untuk Vercel
+├── backend/              # API stateless + pengambilan artefak privat
+├── frontend/             # Frontend TypeScript/Vite
+├── vercel.json           # Preset, build, Functions, routing dan headers
+├── package-lock.json     # Dependency frontend terkunci
+├── requirements-vercel.lock # Dependency runtime Python CPU terkunci
 ├── web/                  # Aplikasi, model loader, ranking dan tes
 ├── notebooks/            # Notebook publik tanpa gambar/outputs
 ├── results/              # Tabel agregat dan catatan acceptance lokal

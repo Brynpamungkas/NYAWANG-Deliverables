@@ -1,0 +1,3 @@
+# Vercel target: CPython 3.13 / Linux x86_64, CPU only.
+# Direct official wheel avoids uv/pip multi-index ambiguity and CUDA dependencies.
+-r requirements-vercel.lock
