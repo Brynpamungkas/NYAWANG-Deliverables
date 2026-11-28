@@ -2,10 +2,7 @@
 
 ## Paket publik
 
-Target Vercel ada di root (`app.py`, `backend/`, `frontend/`, dan konfigurasi
-build/dependency). Implementasi Streamlit dipertahankan di `web/`.
-
-1. `web/`: implementasi web v4 dan tes.
+1. `web/`: prototipe Streamlit untuk demo lokal, beserta kode inferensi dan tes.
 2. `notebooks/NYAWANG_BAA_Final_Research_Kaggle.ipynb`: source notebook,
    tanpa output, attachment gambar atau tabel kontak pribadi.
 3. `results/tables/`: tabel evaluasi agregat asli E2/E6/E7.

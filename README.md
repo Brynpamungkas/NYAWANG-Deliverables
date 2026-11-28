@@ -35,8 +35,7 @@ kebutuhan survei absolut dari citra.
 
 | Komponen | Isi | Akses |
 |---|---|---|
-| [Aplikasi frontend/API](frontend/) | Frontend TypeScript, API FastAPI dan konfigurasi Vercel | Publik |
-| [Aplikasi web](web/) | Source Streamlit, E7 inference, skrining, ekspor, tes | Publik |
+| [Prototipe web lokal](web/) | Source Streamlit, inferensi E7, skrining, ekspor, dan tes | Publik |
 | [Notebook riset](notebooks/NYAWANG_BAA_Final_Research_Kaggle.ipynb) | Audit data, EDA, reproduksi checkpoint dan evaluasi | Publik; tanpa output/attachment gambar |
 | [Tabel evaluasi](results/tables/) | Metrik E2/E6/E7, indikator dan diagnostik kalibrasi | Publik; data agregat |
 | [Kode video demo](demo/nyawang_intro/) | Storyboard, motion graphics dan renderer MP4 | Publik; tanpa aset citra/video |
@@ -61,10 +60,9 @@ Empat ruang kerja menjaga alur dari pengamatan menuju rencana:
 | **03 · Rencana** | Pilih jalur skrining, atur kapasitas, tinjau alasan urutan dan simulasi sumber daya |
 | **Panduan** | Cara penggunaan, landasan penelitian dan batasan interpretasi |
 
-Ekspor mencakup CSV indikator/ranking/catatan, PNG mask/overlay/confidence/entropy,
-dan lembar pra-survei HTML yang dapat dicetak. Target Vercel menyimpan hasil dan
-catatan di memori browser; versi Streamlit memakai sesi server.
-Catatan petugas **tidak mengubah skor model**.
+Ekspor mencakup CSV indikator, ranking, dan catatan; PNG mask, overlay,
+confidence, dan entropy; serta lembar pra-survei HTML siap cetak. Hasil dan
+catatan disimpan di memori sesi Streamlit. Catatan petugas tidak mengubah skor model.
 
 ### Dua tujuan yang tidak dicampur
 
@@ -106,8 +104,8 @@ Buka **http://127.0.0.1:8501**.
   contoh secara privat melalui `NYAWANG_SAMPLE_DIR`.
 - Semua parameter dimuat dari checkpoint asli; tidak ada training ulang, unduhan
   pretrained weights saat inference, atau kebutuhan token Hugging Face.
-- Instalasi dependency tetap memerlukan jaringan. Saat deployment, unggahan
-  diproses di **server aplikasi**, bukan selalu di perangkat browser pengguna.
+- Instalasi dependency memerlukan jaringan. Unggahan diproses oleh aplikasi
+  Streamlit yang dijalankan secara lokal.
 
 SHA-256 checkpoint E7 yang diterima:
 
@@ -168,12 +166,6 @@ python -m pytest -q
 
 ```text
 .
-├── app.py                # Entrypoint FastAPI untuk Vercel
-├── backend/              # API stateless + pengambilan artefak privat
-├── frontend/             # Frontend TypeScript/Vite
-├── vercel.json           # Preset, build, Functions, routing dan headers
-├── package-lock.json     # Dependency frontend terkunci
-├── requirements-vercel.lock # Dependency runtime Python CPU terkunci
 ├── web/                  # Aplikasi, model loader, ranking dan tes
 ├── notebooks/            # Notebook publik tanpa gambar/outputs
 ├── results/              # Tabel agregat dan catatan acceptance lokal
@@ -191,7 +183,7 @@ python -m pytest -q
 - Penilaian kebutuhan lapangan memerlukan data pendukung dan petugas.
 - Simulasi biaya/jam-orang bersifat bersyarat, bukan penghematan lapangan teruji.
 - PNG ekspor tidak mempertahankan georeferensi GeoTIFF.
-- Tidak ada deployment publik yang dilakukan sebagai bagian penyerahan ini.
+- Aplikasi disertakan sebagai prototipe lokal; submission tidak memiliki URL web aktif.
 
 Rincian: [metode dan keterbatasan](docs/METHODS.md).
 
